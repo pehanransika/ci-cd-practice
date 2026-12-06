@@ -24,3 +24,9 @@ jobs:
 
       - name: Run automated tests
         run: npm test
+
+      - name: Deploy to Render Staging
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
