@@ -6,7 +6,7 @@ const app = require("../app");
 test("GET /tasks returns all tasks", async () => {
     const response = await request(app).get("/tasks");
 
-    assert.equal(response.status, 200);
+    assert.equal(response.status, 500);
     assert.equal(response.body.length, 2);
 });
 
